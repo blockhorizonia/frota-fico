@@ -11,5 +11,5 @@ test-results
 *.xls
 *.csv
 *.zip
-FROTA-FICO-DADOS/
-dados/
+/FROTA-FICO-DADOS/
+/dados/
