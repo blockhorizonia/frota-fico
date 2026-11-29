@@ -31,7 +31,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Testes de ponta a ponta + acessibilidade
         run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: relatorio-playwright
