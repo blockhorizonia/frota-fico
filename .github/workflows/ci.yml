@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sem dados reais no repositório
+        run: npm run check:sem-dados
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm audit --audit-level=high
+      - name: Build (mesmo caminho do GitHub Pages)
+        run: BASE_PATH=/frota-fico/ npm run build
+      - name: Navegador dos testes
+        run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta + acessibilidade
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-playwright
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14

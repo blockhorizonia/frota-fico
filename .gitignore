@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+*.local
+.DS_Store
+# NUNCA versionar dados: a pasta de dados fica no OneDrive/SharePoint corporativo
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.zip
+FROTA-FICO-DADOS/
+dados/
